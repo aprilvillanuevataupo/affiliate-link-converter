@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affiliate Link Converter</title>
+</head>
+<body>
+    <h1>Affiliate Link Converter</h1>
+
+    <div class="conversion-form">
+        <label for="conversionType">Choose Conversion:</label>
+        <select id="conversionType">
+            <option value="universalHomepage">Universal Homepage</option>
+            <option value="affiliate">Affiliate</option>
+        </select>
+
+        <label for="affiliateId">Affiliate ID:</label>
+        <input type="text" id="affiliateId" placeholder="Enter affiliate ID">
+
+        <label for="referralCode">Referral Code:</label>
+        <input type="text" id="referralCode" placeholder="Enter referral code">
+
+        <label for="sheinLink">Paste SHEIN Link (for convert option):</label>
+        <textarea id="sheinLink" rows="4" cols="50" placeholder="https://m.shein.com/apk/11200"></textarea>
+
+        <button onclick="generateLink()">Generate</button>
+
+        <button onclick="copyLink()">COPY LINK</button>
+
+        <div id="result">
+            <!-- Generated link will appear here -->
+        </div>
+    </div>
+
+    <script>
+        function generateLink() {
+            const conversionType = document.getElementById('conversionType').value;
+            const affiliateId = document.getElementById('affiliateId').value;
+            const referralCode = document.getElementById('referralCode').value;
+            const sheinLink = document.getElementById('sheinLink').value;
+
+            let generatedLink = "";
+
+            if (conversionType === "affiliate") {
+                // Basic Affiliate Link Generation (Placeholder)
+                generatedLink = sheinLink + "?ref=" + affiliateId;
+            } else if (conversionType === "universalHomepage") {
+                // Placeholder for Universal Homepage Logic
+                generatedLink = "https://www.example.com/universal-homepage"; // Replace with actual logic
+            } else {
+                generatedLink = "Invalid Conversion Type";
+            }
+
+            document.getElementById('result').innerHTML = `<p>Generated Link:</p><input type="text" value="${generatedLink}" readonly>`;
+        }
+    </script>
+</body>
+</html>
